@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Plus+Jakarta+Sans:ital,wght@00,400;00,800;1,800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   1. THEME ENGINE - SOFT PINK DEFAULT, NEON DARK OPTIONS
+   ========================================================================== */
+
+:root {
+  /* ROYAL (Default) - Soft, Multi-colored Aura */
+  --bg: linear-gradient(135deg, #fffcfd 0%, #f3e8ff 50%, #f0fff4 100%);
+  --text: #1a0f1b;
+  --primary: #ff1493;
+  --glass: rgba(255, 255, 255, 0.7);
+  --glow: rgba(255, 20, 147, 0.1);
+}
+
+[data-theme='cyber'] {
+  --bg: #050505;
+  --text: #ffffff;
+  --primary: #00f5ff;
+  --glass: rgba(15, 15, 15, 0.8);
+  --glow: rgba(0, 245, 255, 0.2);
+}
+
+[data-theme='midnight'] {
+  --bg: #030712;
+  --text: #f8fafc;
+  --primary: #fbbf24;
+  --glass: rgba(15, 23, 42, 0.6);
+  --glow: rgba(251, 191, 36, 0.1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  @apply antialiased overflow-x-hidden;
+}
+
+/* ==========================================================================
+   2. HALL OF FAME - SATURATED BUT ELEGANT
+   ========================================================================== */
+
+.hof-card-violet { background: rgba(139, 92, 246, 0.15); border: 2px solid rgba(139, 92, 246, 0.4); }
+.hof-card-pink { background: rgba(236, 72, 153, 0.15); border: 2px solid rgba(236, 72, 153, 0.4); }
+.hof-card-blue { background: rgba(59, 130, 246, 0.15); border: 2px solid rgba(59, 130, 246, 0.4); }
+.hof-card-amber { background: rgba(245, 158, 11, 0.15); border: 2px solid rgba(245, 158, 11, 0.4); }
+
+/* ==========================================================================
+   3. TECH STACK - CHUNKY NEON POP BUTTONS
+   ========================================================================== */
+
+.pop-tile {
+  @apply px-6 py-3 rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] transition-all duration-300 border-b-4 active:border-b-0 active:translate-y-1 shadow-lg;
+}
+
+/* These buttons POP regardless of theme */
+.tile-pink { @apply bg-pink-600 border-pink-900 text-white hover:bg-pink-500 hover:shadow-[0_0_30px_#ff007f]; }
+.tile-violet { @apply bg-violet-600 border-violet-900 text-white hover:bg-violet-500 hover:shadow-[0_0_30px_#8a2be2]; }
+.tile-blue { @apply bg-blue-600 border-blue-900 text-white hover:bg-blue-500 hover:shadow-[0_0_30px_#3b82f6]; }
+.tile-amber { @apply bg-amber-500 border-amber-800 text-white hover:bg-amber-400 hover:shadow-[0_0_30px_#fbbf24]; }
+
+/* ==========================================================================
+   4. LAYOUT & UTILITIES
+   ========================================================================== */
+
+.glass-container {
+  background: var(--glass);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3.5rem;
+  box-shadow: 0 20px 60px -10px var(--glow);
+  @apply transition-all duration-500 relative overflow-hidden;
+}
+
+.giant-header {
+  font-family: 'Syne', sans-serif;
+  @apply text-[12vw] font-black leading-[0.8] italic uppercase tracking-tighter opacity-10 select-none;
+}
+
+/* ==========================================================================
+   5. PROJECT PRISMATIC INJECTORS
+   ========================================================================== */
+
+.project-card:hover { transform: translateY(-10px); }
+.p-violet:hover { border-color: #8b5cf6 !important; box-shadow: 0 0 50px -10px rgba(139, 92, 246, 0.3) !important; }
+.p-pink:hover { border-color: #ec4899 !important; box-shadow: 0 0 50px -10px rgba(236, 72, 153, 0.3) !important; }
+.p-blue:hover { border-color: #3b82f6 !important; box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.3) !important; }
+.p-amber:hover { border-color: #f59e0b !important; box-shadow: 0 0 50px -10px rgba(245, 158, 11, 0.3) !important; }
+
+.p-violet:hover h4, .p-violet:hover a.live-link { color: #8b5cf6 !important; }
+.p-pink:hover h4, .p-pink:hover a.live-link { color: #ec4899 !important; }
+.p-blue:hover h4, .p-blue:hover a.live-link { color: #3b82f6 !important; }
+.p-amber:hover h4, .p-amber:hover a.live-link { color: #f59e0b !important; }
